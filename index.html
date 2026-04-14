@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Despedida</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #f7f3e9 0%, #e8dfd1 100%);
+            font-family: 'Segoe UI', 'Roboto', 'Georgia', 'Times New Roman', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .main-container {
+            max-width: 800px;
+            width: 100%;
+            background: #fffef7;
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .menu-tabs {
+            display: flex;
+            background: #f4ede3;
+            border-bottom: 2px solid #e0cfbc;
+            padding: 0 0.5rem;
+            gap: 0.25rem;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 1rem 0.8rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: #7b5e3b;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-radius: 1.5rem 1.5rem 0 0;
+        }
+
+        .tab-btn:hover {
+            background: #e9dccc;
+            color: #4a2e1e;
+        }
+
+        .tab-btn.active {
+            background: #fffef7;
+            color: #b45f2b;
+            border-bottom: 3px solid #d9985a;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 2rem 1.8rem;
+            animation: fadeSlide 0.35s ease-out;
+        }
+
+        .tab-content.active-tab {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .quote {
+            font-size: 1.35rem;
+            line-height: 1.45;
+            text-align: center;
+            font-style: italic;
+            color: #3b2a1f;
+            background: #faf6ef;
+            padding: 1.2rem;
+            border-radius: 2rem;
+            border-left: 8px solid #e2bc8c;
+            margin-bottom: 1.8rem;
+        }
+
+        .btn-carta {
+            background: #cf9f6e;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            font-family: inherit;
+            color: white;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #7a4a26;
+            transition: 0.07s linear;
+            margin: 1rem auto;
+            display: inline-block;
+            width: auto;
+            text-align: center;
+        }
+
+        .btn-carta:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #7a4a26;
+        }
+
+        .carta-container {
+            margin: 1.5rem 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .carta {
+            background: #fff9ef;
+            border-radius: 28px;
+            max-width: 500px;
+            width: 100%;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.2);
+            border: 1px solid #f3e2cf;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            transform: scale(0.9) translateY(20px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .carta.visible {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .carta p {
+            margin: 1rem 0;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #3b2a1f;
+        }
+
+        .carta strong {
+            color: #b1622c;
+            font-size: 1.1rem;
+        }
+
+        .carta .corazon {
+            font-size: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .songs-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .songs-list li {
+            background: #f8f1e6;
+            margin: 1rem 0;
+            padding: 1rem;
+            border-radius: 28px;
+            border-left: 6px solid #d68b45;
+        }
+
+        .song-title {
+            font-weight: bold;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .song-title::before {
+            content: "🎵";
+        }
+
+        .audio-controls audio {
+            max-width: 100%;
+            width: 100%;
+            margin-top: 6px;
+        }
+
+        .poem-note {
+            font-size: 1rem;
+            background: #f8efdf;
+            padding: 1.3rem;
+            border-radius: 28px;
+            text-align: center;
+            margin: 1rem 0;
+            line-height: 1.5;
+            border: 1px dashed #d9bc94;
+            color: #3b2a1f;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 1rem;
+            color: #b2906e;
+            background: #faf3e8;
+            border-top: 1px solid #e6d7c4;
+        }
+
+        @media (max-width: 600px) {
+            .tab-content {
+                padding: 1.2rem;
+            }
+            .carta {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="main-container">
+    <div class="menu-tabs">
+        <button class="tab-btn active" data-tab="inicio">Inicio</button>
+        <button class="tab-btn" data-tab="canciones">Canciones</button>
+        <button class="tab-btn" data-tab="poemas">Poemas</button>
+    </div>
+
+    <!-- PANEL INICIO -->
+    <div id="inicio" class="tab-content active-tab">
+        <div class="quote">
+            "Fuiste importante en mi vida… y justo por eso mereces una despedida llena de cariño"
+        </div>
+        <div style="text-align: center;">
+            <button id="mostrarCartaBtn" class="btn-carta">💌 Haz clic para leer la carta</button>
+        </div>
+        <div class="carta-container">
+            <div id="cartaAnimada" class="carta">
+                <p>✧ ✧ ✧</p>
+                <p><strong>Para ti, con el corazón</strong></p>
+                <p>Hola…Sinceramente no sé por dónde empezar. Sé que fui yo quien terminó la relación, pero ya no puedo seguir guardando todo lo que siento, te extraño más de lo que imaginas.<br>
+                Perdón… perdón si nunca te dije cuánto me emocionaba recibir un mensaje tuyo, perdón si no supe expresarme lo suficiente, perdón si no te hice sentir lo importante que eras para mí, la verdad es que sí lo eras y mucho más de lo que supe demostrar.
+                No sabía cómo despedirme, y quizá por eso escribo esto ahora. Ha sido difícil estar lejos de ti, hay días en los que tu ausencia pesa demasiado, y otros en los que logro distraerme un poco, pero siempre hay algo que me regresa a ti.<br><br>
+                Sabes.... desde que llegaste a mi vida algo cambió en mí, me enseñaste a ver las cosas de otra forma, a sentir paz incluso a la distancia nunca imaginé que alguien a kilómetros pudiera hacerme sentir tan bien, tan acompañada, tan feliz. <br>
+                Quiero que sepas que te admiro mucho… de verdad. Eres un chico increíble, con cualidades muy bonitas, con una forma de ser que no es fácil encontrar. Y como en un momento te lo dije tienes unos ojos que enamoran con tan solo mirarlos.
+                Lo que vivimos a la distancia fue muy significativo para mi y eso hace que todo sea aún más difícil de soltar porque contigo sentí tantas cosas por primera vez que simplemente no se olvidan.
+                Gracias por darme la oportunidad de compartir momentos contigo aunque haya sido a traves de una pantalla, gracias por la confianza… de verdad agradezco a la vida por haberte conocido.
+                Te di mis sonrisas, pero también mis lágrimas, y en todo eso hubo amor un amor real aunque no haya sido perfecto.
+                Te extraño mi amor… y sí, tal vez suene mal, pero me vale verme como una rogona. Te sigo amando y extraño cada parte de ti, cada cosa que eras y la forma en la que me hacías sentir. Siento que nada ni nadie va a poder reemplazarte nunca… nunca, a 
+                veces solo quisiera que volvieras, porque hay momentos en los que siento que me voy a volver loca sin ti… pero también entiendo que no todo depende de lo que uno quiere.<br><br>
+                Perdón si esto te lastima… nunca fue mi intención solo necesitaba decirtelo, quería despedirme de esta manera, porque sentía que lo nuestro merecía algo más que silencio.
+                Te amo… y si en algún momento la vida decide cruzarnos otra vez o si de verdad estamos destinados a encontrarnos entonces tal vez nos veamos más adelante y si no… cuídate mucho de verdad.<br><br>
+                Gracias por todo TE AMOO<br><br>
+                Con cariño,<br>
+                Itzel
+                </p>
+                <div class="corazon"></div>
+                <p style="font-size: 0.8rem; margin-top: 1rem;">"Si algún día necesitas algo puedes contar conmigo"</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANEL CANCIONES: 10 canciones con audio src local (audio1.mp3 ... audio10.mp3) -->
+    <div id="canciones" class="tab-content">
+        <div class="quote">
+            Canciones que quizá nunca escuches, pero llevan todo lo que siento por ti
+        </div>
+        <ul class="songs-list" id="songsList">
+            <!-- Generadas con JS para mantener limpio, pero con src fijo -->
+        </ul>
+        <div style="background:#f7efdf; padding: 12px; border-radius: 20px; margin-top: 15px; font-style:italic; text-align:center;">
+            🎧 "Se que no son del tipo de música que escuchas pero demuestran lo que en estos momentos siento"
+        </div>
+    </div>
+
+    <!-- PANEL POEMAS -->
+    <div id="poemas" class="tab-content">
+        <div class="quote">
+            "Escribirte poemas era mi forma de quererte... y tal vez por eso hoy dejo que mis palabras se queden contigo.”
+        </div>
+        <div class="poem-note">
+            ❝ La gente siempre dice que, <br>
+            si alguien te ama,<br>
+            volvera a buscarte. <br><br>
+            Y aquí me tienes<br>
+            amandote tanto como la primera vez, <br>
+            y guardando mi distancia, <br>
+            para dejarte ser feliz. ❞
+        </div>
+        <div class="poem-note">
+            ❝ Un día desperté y caí en cuenta que quedaba tanto de ti en mí <br>
+            que realmente nunca podré olvidarte. ❞
+        </div>
+        <div class="poem-note">
+            ❝ Todavía me pregunto a que<br>
+            sabrán tus labios, como se<br>
+            sentiran tus carcias, pero <br>
+            me lo seguire preguntando <br>
+            porque nunca sabré la respuesta. ❞
+        </div>
+        <div class="poem-note">
+            ❝ Porque, aunque no quiera aceptarlo,<br>
+            si tu me llamas en cuatro años, <br>
+            diecisiete dias <br>
+            y cinco minutos <br>
+            te seguiría contestando. ❞
+        </div>
+        <div class="poem-note">
+            ❝ Que hermoso fue enamorarme de ti<br>
+             y descubrir que no tenía ni idea<br>
+             de lo que se sentía amar <br>
+            y ser amada de verdad ❞
+        </div>
+        <div class="poem-note">
+            ❝ Escribir sobre ti era como respirar,<br>
+            hoy escribo para soltar,<br>
+            no para olvidar, sino para agradecer. ❞
+        </div>
+        <div class="poem-note">
+            ❝ Y la verdad es que le agradezco<br>
+            tanto a Dios por tu existencia...<br>
+            aunque ahora existas tan lejos de mí ❞
+        </div>
+        <div class="poem-note">
+            ❝ Y aunque ya no estés en mi presente,<br>
+            siempre habrá una estrella que me hable de ti,<br>
+            y un poema que te nombre en cada latido. ❞
+        </div>
+        <div class="poem-note">
+            ❝ Me sobran las ganas de escribirte. <br>
+            Aunque sea para preguntarte:<br>
+            ¿cómo estas? <br>
+            ¿qué tal te ha ido? <br>
+            Y que sepas que significa: <br>
+            te sigo extrañando <br>
+            amor mío ❞
+        </div>
+        <div style="font-size: 0.9rem; text-align: center; color:#785e3a; margin-top: 15px;">
+            Te amooo Ricardo
+        </div>
+    </div>
+
+    <footer>
+        
+    </footer>
+</div>
+
+<script>
+    // Pestañas
+    const tabsBtns = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+    function activateTab(tabId) {
+        contents.forEach(content => {
+            content.classList.remove('active-tab');
+            if (content.id === tabId) content.classList.add('active-tab');
+        });
+        tabsBtns.forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.getAttribute('data-tab') === tabId) btn.classList.add('active');
+        });
+    }
+    tabsBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabName = btn.getAttribute('data-tab');
+            activateTab(tabName);
+        });
+    });
+
+    // Animación carta
+    const carta = document.getElementById('cartaAnimada');
+    const btnCarta = document.getElementById('mostrarCartaBtn');
+    let cartaVisible = false;
+
+    function mostrarCarta() {
+        if (!cartaVisible) {
+            carta.classList.add('visible');
+            cartaVisible = true;
+            btnCarta.textContent = '💌 Te extraño';
+        } else {
+            carta.style.transform = 'scale(1.02)';
+            setTimeout(() => { carta.style.transform = ''; }, 200);
+        }
+    }
+    btnCarta.addEventListener('click', mostrarCarta);
+    window.addEventListener('load', () => {
+        carta.classList.remove('visible');
+        cartaVisible = false;
+        btnCarta.textContent = '💌 Haz clic para leer la carta';
+    });
+
+    // Lista de canciones con títulos y archivos de audio locales (audio1.mp3 ... audio10.mp3)
+    const songsData = [
+        { title: "“Lejos de ti” – Pero aún en mi", file: "song/The Marías - Lejos De Ti.mp3" },
+        { title: "“Nobody New” – Nadie como tu", file: "song/The Marías - Nobody New.mp3" },
+        { title: "“Melancolía” – Me haces falta", file: "song/Mon Laferte - Melancolía (Official Video).mp3" },
+        { title: "“Moscas en la casa” – Como duelen los dias sin ti", file: "song/Shakira - Moscas en la Casa (Official Audio).mp3" },
+        { title: "“Flaco” – Aun te amo", file: "song/Mon Laferte - Flaco (Audio Oficial).mp3" },
+        { title: "“Sienna” – Siempre sere tuya", file: "song/The Marías - Sienna (Visualizer).mp3" },
+        { title: "“Cherry Waves” – Me duele soltarte", file: "song/Cherry Waves.mp3" },
+        { title: "“No one noticed” – come on, don´t leave me", file: "song/No One Noticed (Extended Spanish).mp3" },
+        { title: "“Lo que construimos” – para recordarte sin dolor", file: "song/Natalia Lafourcade - Lo Que Construimos (Audio).mp3" },
+        { title: "“Sextape” – Momentos que se quedan", file: "song/Deftones - Sextape [Official Music Video].mp3" },
+    ];
+
+    const songsList = document.getElementById('songsList');
+    if (songsList) {
+        songsList.innerHTML = '';
+        songsData.forEach(song => {
+            const li = document.createElement('li');
+            li.innerHTML = `
+                <div class="song-title">${song.title}</div>
+                <div class="audio-controls">
+                    <audio controls preload="metadata">
+                        <source src="${song.file}" type="audio/mpeg">
+                        Tu navegador no soporta audio.
+                    </audio>
+                </div>
+            `;
+            songsList.appendChild(li);
+        });
+    }
+</script>
+</body>
+</html>
